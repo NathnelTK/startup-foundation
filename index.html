@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Founder Arena AI — Witty African Startup Accelerator Judge</title>
+    <!-- Modern Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Supabase client JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="glass-bg-glow glow-1"></div>
+    <div class="glass-bg-glow glow-2"></div>
+
+    <!-- LANDING PAGE VIEW -->
+    <div id="landing-page" class="view-active">
+        <header class="ph-header">
+            <div class="container ph-header-container">
+                <div class="ph-logo-wrapper">
+                    <div class="ph-logo">F</div>
+                    <span class="ph-logo-text">Founder Arena <span class="accent-text-orange">AI</span></span>
+                </div>
+                <div class="ph-header-nav">
+                    <span class="ph-badge-daily">▲ Top Product #1 of the Day</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="ph-hero container">
+            <div class="ph-hero-content text-center">
+                <div class="ph-product-badge">
+                    <span>PRODUCT HUNT FEATURED</span>
+                </div>
+                <h1 class="ph-hero-title">The Community-Driven AI Pitch Accelerator</h1>
+                <p class="ph-hero-subtitle text-secondary">Submit your startup concept, analyze margins, and get roasted by witty VC investor avatars. Share your pitches publicly, gain upvotes, and review peer concepts across the African tech ecosystem!</p>
+            </div>
+        </section>
+
+        <main class="container ph-main-grid mt-lg">
+            <!-- Left Side: Community Feed & Detailed Explanations -->
+            <div class="ph-left-column">
+                <div class="card glass-card">
+                    <div class="ph-section-header">
+                        <h2>▲ Public Startup Directory</h2>
+                        <span class="text-secondary" style="font-size: 0.9rem;">Real-time crowd upvotes and peer reviews</span>
+                    </div>
+                    
+                    <div id="ph-feed-empty" class="text-center py-xl">
+                        <p class="text-secondary">Loading community pitches... Be the first to launch an idea!</p>
+                    </div>
+
+                    <div id="ph-feed-list" class="ph-feed-list mt-md">
+                        <!-- Populated dynamically via app.js -->
+                    </div>
+                </div>
+
+                <!-- Product Features & How to use guide -->
+                <div class="card glass-card mt-lg">
+                    <h2 class="mb-sm">⚙️ Accelerator Features & Guided Tour</h2>
+                    <p class="text-secondary card-desc">Founder Arena AI blends advanced large language models with hard local heuristics variables to evaluate startup feasibility in emerging African markets.</p>
+                    
+                    <div class="ph-features-grid">
+                        <div class="ph-feature-card">
+                            <div class="ph-feature-icon">🎙️</div>
+                            <h4>Voice-to-Text Pitching</h4>
+                            <p class="text-secondary" style="font-size: 0.85rem;">Dictate your executive summaries directly inside the app using state-of-the-art browser Speech recognition.</p>
+                        </div>
+                        <div class="ph-feature-card">
+                            <div class="ph-feature-icon">📊</div>
+                            <h4>Unit Margin Audit</h4>
+                            <p class="text-secondary" style="font-size: 0.85rem;">Input Unit Prices, Direct COGS, and CAC. The system runs mathematical calculations to check margin sustainability.</p>
+                        </div>
+                        <div class="ph-feature-card">
+                            <div class="ph-feature-icon">📍</div>
+                            <h4>Ecosystem Funding Finder</h4>
+                            <p class="text-secondary" style="font-size: 0.85rem;">Dynamically receives custom resources, active venture capital programs, and innovation hubs tailored to your target market (Kenya, Ethiopia, Nigeria, South Africa, etc.).</p>
+                        </div>
+                        <div class="ph-feature-card">
+                            <div class="ph-feature-icon">⚔️</div>
+                            <h4>Battle Arena Comparative Simulator</h4>
+                            <p class="text-secondary" style="font-size: 0.85rem;">Pits any two saved startup ideas side-by-side to compare risk margin protection, monetization simplicity, and winner selection.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Authentication card -->
+            <div class="ph-right-column">
+                <div class="card glass-card ph-auth-card border-orange">
+                    <div class="ph-auth-badge">PORTAL ACCESS</div>
+                    <h3 id="auth-title" class="mt-sm">Access Founder Arena</h3>
+                    <p id="auth-subtitle" class="text-secondary card-desc">Sign up or sign in using Supabase Auth to deploy, upvote, and track startup evaluations.</p>
+                    
+                    <form id="auth-form">
+                        <div class="form-group">
+                            <label for="auth-email">Email Address</label>
+                            <input type="email" id="auth-email" placeholder="you@domain.com" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="auth-password">Password</label>
+                            <input type="password" id="auth-password" placeholder="••••••••" class="form-input" required minlength="6">
+                        </div>
+                        
+                        <button type="submit" id="auth-submit-btn" class="btn btn-primary btn-block flex-center" style="background: var(--color-orange); box-shadow: 0 4px 12px var(--color-orange-glow);">
+                            <span>Sign In / Sign Up</span>
+                        </button>
+                    </form>
+
+                    <div class="text-center mt-md">
+                        <button id="auth-toggle-mode" class="filter-pill" style="font-size: 0.8rem; padding: 6px 12px;">Switch to New Account Sign Up</button>
+                    </div>
+
+                    <div style="margin: 24px 0; border-top: 1px dashed var(--card-border); position: relative;">
+                        <span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--bg-dark); padding: 0 10px; font-size: 0.75rem; color: var(--text-secondary);">OR</span>
+                    </div>
+
+                    <button id="auth-guest-btn" class="btn btn-secondary btn-block flex-center">
+                        <span>Enter Guest / Offline Demo Mode</span>
+                    </button>
+                </div>
+
+                <div class="card glass-card mt-lg text-center">
+                    <span class="ph-score-large">▲ 142</span>
+                    <span class="score-label block">Ecosystem Upvotes</span>
+                    <p class="text-secondary mt-xs" style="font-size: 0.85rem;">This utility is loved by builders from Addis, Nairobi, and Lagos. Sign up to submit yours!</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MAIN DASHBOARD (AUTHENTICATED APP) -->
+    <div id="authenticated-app" class="hidden">
+        <header class="app-header">
+        <div class="container header-container">
+            <div class="logo-wrapper">
+                <div class="logo-brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="icon-lg">
+                        <path d="M2 20h20"></path>
+                        <path d="m5 10 7 10 7-10"></path>
+                        <path d="m12 10 7 10"></path>
+                        <path d="m12 10-7 10"></path>
+                        <path d="m12 4 7 6H5l7-6Z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="logo-text">Founder Arena <span class="accent-text">AI</span></h1>
+                    <p class="logo-tagline">Advanced Accelerator Evaluation Engine</p>
+                </div>
+            </div>
+            <div class="header-actions" style="display: flex; gap: 12px;">
+                <button id="toggle-api-btn" class="btn btn-secondary flex-center" title="Configure API Key">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    <span>API Settings</span>
+                </button>
+                <button id="logout-btn" class="btn btn-secondary flex-center" title="Log Out">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>
+                    </svg>
+                    <span>Log Out</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- TAB SUB-NAVIGATION -->
+    <nav class="app-nav container mt-md">
+        <button id="nav-pitch-btn" class="nav-tab active">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Pitch Arena
+        </button>
+        <button id="nav-battle-btn" class="nav-tab">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 13 6 6L22 5"/><path d="m2 18 6 6 14-14"/></svg>
+            Battle Arena
+        </button>
+        <button id="nav-vault-btn" class="nav-tab">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+            Idea Vault <span class="badge-count" id="vault-count">0</span>
+        </button>
+    </nav>
+
+    <main class="container">
+        <!-- API SETTINGS DRAWERS -->
+        <section id="api-drawer" class="card glass-card drawer-card hidden">
+            <div class="drawer-header">
+                <h3 class="flex-center">
+                    <svg class="icon text-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    AI Configuration
+                </h3>
+                <button id="close-api-btn" class="close-btn">&times;</button>
+            </div>
+            <p class="card-desc">Provide your Google Gemini API Key to enable high-fidelity, fully dynamic startup evaluations. If left blank, the system utilizes a high-performance local Heuristics Engine.</p>
+            <div class="form-group">
+                <label for="gemini-api-key">Gemini API Key</label>
+                <div class="input-wrapper">
+                    <input type="password" id="gemini-api-key" placeholder="AIzaSy..." class="form-input">
+                    <button id="toggle-password-visibility" class="password-toggle">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                </div>
+                <small class="help-text">Keys are encrypted and stored in your browser's <code>localStorage</code>. They never leave your device except to communicate with Google's API endpoints.</small>
+            </div>
+            <div class="drawer-actions">
+                <button id="save-api-btn" class="btn btn-primary">Save Configuration</button>
+                <button id="clear-api-btn" class="btn btn-secondary">Remove Key</button>
+            </div>
+        </section>
+
+        <!-- VIEW 1: THE INPUT PITCH PIT & RESULTS ARENA -->
+        <div id="view-pitch-arena" class="tab-view-content">
+            <!-- STEP 1: THE INPUT PITCH PIT -->
+            <section id="pitch-pit-section" class="grid-col-1-2">
+                <!-- Left Side: Interactive Pitch Form -->
+                <div class="card glass-card form-card">
+                    <div class="card-header-glow"></div>
+                    <h2>Submit Startup Concept</h2>
+                    <p class="card-desc">Simulate a high-stakes accelerator evaluation. Our engine analyzes market alignment, scalability, and operational feasibility across the African ecosystem.</p>
+                    
+                    <form id="pitch-form" novalidate>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="startup-name">Startup Name</label>
+                                <input type="text" id="startup-name" placeholder="e.g., ShambaPay, Safarilog" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="startup-sector">Industry Sector</label>
+                                <select id="startup-sector" class="form-input" required>
+                                    <option value="" disabled selected>Select sector...</option>
+                                    <option value="Fintech">Fintech (Payments, Banking, BNPL)</option>
+                                    <option value="Agritech">Agritech (Farming, Supply Chain)</option>
+                                    <option value="Healthtech">Healthtech (Telemedicine, Diagnostics)</option>
+                                    <option value="Edtech">Edtech (E-Learning, Skills Training)</option>
+                                    <option value="Logistics & Mobility">Logistics & Mobility (Delivery, Ride-hailing)</option>
+                                    <option value="E-Commerce & Retail">E-Commerce & Retail (Social Commerce, Kiosks)</option>
+                                    <option value="Cleantech & Energy">Cleantech & Energy (Solar, Waste-to-Power)</option>
+                                    <option value="Web3 & Crypto">Web3 & Crypto (DeFi, Remittances)</option>
+                                    <option value="Other">Other / Deep Tech</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="startup-market">Primary Target Market</label>
+                                <select id="startup-market" class="form-input" required>
+                                    <option value="" disabled selected>Select market...</option>
+                                    <option value="Ethiopia">Ethiopia (Addis Ababa focus)</option>
+                                    <option value="Kenya">Kenya (Silicon Savannah)</option>
+                                    <option value="Nigeria">Nigeria (Lagos hub)</option>
+                                    <option value="South Africa">South Africa</option>
+                                    <option value="Egypt">Egypt</option>
+                                    <option value="Rwanda">Rwanda</option>
+                                    <option value="East Africa">East Africa Regional</option>
+                                    <option value="Pan-Africa">Pan-African</option>
+                                    <option value="Global">Global Emerging Markets</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="startup-stage">Current Funding Stage</label>
+                                <select id="startup-stage" class="form-input" required>
+                                    <option value="" disabled selected>Select stage...</option>
+                                    <option value="Ideation">Ideation (Product-Market Research)</option>
+                                    <option value="Pre-Seed">Pre-Seed (MVP & Early Validation)</option>
+                                    <option value="Seed">Seed (Revenue & Scaling Mode)</option>
+                                    <option value="Series A+">Series A+ (Growth & Market Expansion)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Upgraded: Current Team Skills Checkboxes (Feature 5) -->
+                        <div class="form-group">
+                            <label>Core Team Expertise (Select active roles)</label>
+                            <div class="skills-checkbox-grid">
+                                <label class="checkbox-label"><input type="checkbox" name="team-skills" value="Technical (Coding)"> Engineering</label>
+                                <label class="checkbox-label"><input type="checkbox" name="team-skills" value="Design/UI/UX"> UI/UX Design</label>
+                                <label class="checkbox-label"><input type="checkbox" name="team-skills" value="Sales & Marketing"> Growth/Sales</label>
+                                <label class="checkbox-label"><input type="checkbox" name="team-skills" value="Product Management"> Product Mgmt</label>
+                                <label class="checkbox-label"><input type="checkbox" name="team-skills" value="Finance & Operations"> Finance/Ops</label>
+                                <label class="checkbox-label"><input type="checkbox" name="team-skills" value="Industry Expert"> Domain Expert</label>
+                            </div>
+                        </div>
+
+                        <!-- Upgraded: Unit Economics Widget -->
+                        <div class="form-group card" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--card-border); padding: 12px; border-radius: var(--border-radius-sm);">
+                            <label class="flex-row justify-between align-center" style="cursor: pointer; user-select: none;" id="toggle-economics-lbl">
+                                <span style="font-weight: 600; font-family: 'Space Grotesk', sans-serif;">Unit Economics (Optional)</span>
+                                <span id="economics-indicator" class="accent-text" style="font-size: 0.8rem;">Show +</span>
+                            </label>
+                            <div id="economics-fields" class="hidden mt-xs">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="econ-price" style="font-size: 0.75rem;">Selling Price per Unit ($)</label>
+                                        <input type="number" id="econ-price" placeholder="e.g., 5.00" class="form-input" step="0.01">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="econ-cogs" style="font-size: 0.75rem;">Direct COGS per Unit ($)</label>
+                                        <input type="number" id="econ-cogs" placeholder="e.g., 1.50" class="form-input" step="0.01">
+                                    </div>
+                                </div>
+                                <div class="form-group mt-xs">
+                                    <label for="econ-cac" style="font-size: 0.75rem;">Estimated CAC ($)</label>
+                                    <input type="number" id="econ-cac" placeholder="e.g., 10.00" class="form-input" step="0.01">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="startup-pitch">Executive Summary (Pitch deck summary)</label>
+                            <textarea id="startup-pitch" rows="5" class="form-input" placeholder="e.g. We are building a mobile-first digital escrow payment network for informal marketplace traders in Addis Ababa. We bypass traditional banking constraints using mobile money wallets and local agent networks..." required minlength="20"></textarea>
+                            <div class="textarea-footer" style="display: flex; flex-direction: column; gap: 8px;">
+                                <small class="help-text">Detail the problem, your solution, and your unique distribution advantage.</small>
+                                <div style="display: flex; justify-content: space-between; align-center: center; width: 100%;">
+                                    <button type="button" id="voice-pitch-btn" class="btn btn-secondary flex-center" style="padding: 4px 8px; font-size: 0.75rem; min-height: unset; margin: 0;">
+                                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; width: 14px; height: 14px;"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                                        <span id="voice-btn-text">Voice Dictate</span>
+                                    </button>
+                                    <span id="char-counter">0 / 1000 characters</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="submit-pitch-btn" class="btn btn-primary btn-large btn-block flex-center">
+                            <span>Analyze Concept</span>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Side: Inspiration & Pre-loaded Ideas -->
+                <div class="flex-column gap-lg">
+                    <div class="card glass-card info-card">
+                        <h3 class="flex-center" style="justify-content: flex-start;">
+                            <svg class="icon text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                            Concept Templates
+                        </h3>
+                        <p class="text-secondary card-desc">Select a vetted concept sketch below to pre-populate the evaluation dashboard with industry-standard benchmarks.</p>
+                        
+                        <div class="preset-ideas-container">
+                            <button class="preset-btn" data-preset="1">
+                                <div class="preset-indicator bg-green"></div>
+                                <div class="preset-info">
+                                    <span class="preset-title">Agritech Platform (East Africa)</span>
+                                    <span class="preset-desc">B2B supply chain for smallholder maize farmers in Kenya and Uganda.</span>
+                                </div>
+                            </button>
+                            <button class="preset-btn" data-preset="2">
+                                <div class="preset-indicator bg-blue"></div>
+                                <div class="preset-info">
+                                    <span class="preset-title">Telebirr BNPL (Ethiopia)</span>
+                                    <span class="preset-desc">Buy Now Pay Later API integrated for informal shopkeepers in Addis.</span>
+                                </div>
+                            </button>
+                            <button class="preset-btn" data-preset="3">
+                                <div class="preset-indicator bg-amber"></div>
+                                <div class="preset-info">
+                                    <span class="preset-title">E-Waste to Clean Power (Nigeria)</span>
+                                    <span class="preset-desc">Converting lithium-ion trash into low-cost rural power grids in Lagos.</span>
+                                </div>
+                            </button>
+                            <button class="preset-btn" data-preset="4">
+                                <div class="preset-indicator bg-purple"></div>
+                                <div class="preset-info">
+                                    <span class="preset-title">Dronetech Delivery (Rwanda)</span>
+                                    <span class="preset-desc">Autonomous medical cargo transport for rural hospitals.</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card glass-card info-card border-amber">
+                        <div class="accent-badge-amber">ANALYST ADVICE</div>
+                        <h3>Submission Guidelines</h3>
+                        <ul class="styled-list">
+                            <li><strong>Avoid Generic Terms:</strong> Highly generalized pitches (e.g. "The Amazon of Africa") will receive lower feasibility ratings.</li>
+                            <li><strong>Economic Model:</strong> Explicitly state how you generate revenue (transaction fees, markup, or subscription).</li>
+                            <li><strong>Local Context:</strong> Reference specific infrastructure like mobile money rails or localized distribution agent networks.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 2: THE INTERACTIVE JUDGING ARENA (LOADING SCREEN) -->
+            <section id="judging-arena-section" class="card glass-card flex-column flex-center gap-xl text-center hidden">
+                <div class="judging-radar-container">
+                    <div class="radar-circle circle-1"></div>
+                    <div class="radar-circle circle-2"></div>
+                    <div class="radar-circle circle-3"></div>
+                    <div class="radar-center-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-xl text-green">
+                            <path d="M12 2v4"/><path d="m16.2 4.2 2.8 2.8"/><path d="M18 12h4"/><path d="m16.2 19.8 2.8-2.8"/><path d="M12 18v4"/><path d="m4.9 19.1 2.8-2.8"/><path d="M2 12h4"/><path d="m4.9 4.9 2.8 2.8"/>
+                        </svg>
+                    </div>
+                    <div class="radar-scanner"></div>
+                </div>
+                
+                <div class="loading-text-wrapper">
+                    <h2 id="loading-title">COMMENCING EVALUATION</h2>
+                    <p id="loading-subtitle" class="accent-text">Synthesizing market data and risk profiles...</p>
+                    <div class="loading-bar">
+                        <div class="loading-progress"></div>
+                    </div>
+                </div>
+                
+                <div id="loading-witticisms" class="loading-witticisms">
+                    "Analyzing competitive landscape..."
+                </div>
+            </section>
+
+            <!-- STEP 3: THE DASHBOARD PITCH REPORT -->
+            <section id="results-arena-section" class="hidden">
+                <!-- Upgraded: Concept Similarity Detector Alert (Feature 2) -->
+                <div id="similarity-alert" class="card glass-card alert-card border-amber hidden mt-md">
+                    <div class="alert-icon-wrapper">
+                        <svg class="icon text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+                    </div>
+                    <div>
+                        <h4 id="similarity-alert-title">Idea Similarity Detected (83%)</h4>
+                        <p id="similarity-alert-desc" class="text-secondary">This concept shares high structural overlap with a previously evaluated idea in your Vault.</p>
+                    </div>
+                </div>
+
+                <!-- Header of Results -->
+                <div class="results-header card glass-card mt-md">
+                    <div class="flex-row justify-between align-center wrap gap-md">
+                        <div>
+                            <span class="tag-category" id="res-tag-category">FINTECH</span>
+                            <h2 class="res-startup-name" id="res-startup-name">Startup Name</h2>
+                            <p class="text-secondary" id="res-startup-subline">Pre-Seed Startup • Focused on Kenya</p>
+                        </div>
+                        <div class="flex-row gap-sm">
+                            <button id="refine-pitch-btn" class="btn btn-secondary flex-center">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                                <span>Refine Input</span>
+                            </button>
+                            <button id="export-pdf-btn" class="btn btn-primary flex-center">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+                                <span>Export Report</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Grid -->
+                <div class="results-dashboard-grid mt-lg">
+                    <!-- Column 1: Roast, DNA, Roadmaps, Gaps (Left/Main column on desktop) -->
+                    <div class="flex-column gap-lg">
+                        <!-- The Roast -->
+                        <div class="card glass-card border-red card-roast">
+                            <div class="fire-glow"></div>
+                            <div class="card-badge bg-red">
+                                <svg class="icon-sm inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                                EXECUTIVE ROAST
+                            </div>
+                            <p class="roast-text" id="res-roast">
+                                "The evaluation engine is processing your business model parameters..."
+                            </p>
+                        </div>
+
+                        <!-- Upgraded: Market Gap Finder (Feature 3) -->
+                        <div class="card glass-card">
+                            <div class="card-badge bg-indigo">MARKET POSITIONING</div>
+                            <h3 class="mt-sm">Sector Gap Analysis</h3>
+                            <div class="gap-finder-grid mt-md">
+                                <div class="gap-column saturated-column">
+                                    <div class="gap-column-header">
+                                        <span class="gap-status-dot bg-red"></span>
+                                        <span>Highly Competitive Segments</span>
+                                    </div>
+                                    <p id="res-gap-saturated" class="gap-text mt-xs">Analysis of overcrowded niches where differentiation is difficult.</p>
+                                </div>
+                                <div class="gap-column untapped-column">
+                                    <div class="gap-column-header">
+                                        <span class="gap-status-dot bg-green"></span>
+                                        <span class="text-green">Strategic Opportunities</span>
+                                    </div>
+                                    <p id="res-gap-untapped" class="gap-text mt-xs">Identification of underserved markets with high expansion potential.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Upgraded: 30-Day Founder Roadmap (Feature 4) -->
+                        <div class="card glass-card">
+                            <div class="card-badge bg-purple">30-DAY OPERATIONAL ROADMAP</div>
+                            <h3 class="mt-sm">Strategic Execution Path</h3>
+                            <div class="roadmap-timeline mt-md" id="res-roadmap">
+                                <!-- Populated dynamically by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Market and Monetization Side-by-Side -->
+                        <div class="grid-col-1-2-responsive gap-lg">
+                            <div class="card glass-card">
+                                <div class="card-badge bg-green">MARKET POTENTIAL</div>
+                                <div id="res-market-potential" class="section-content">
+                                    <!-- Filled by JS -->
+                                </div>
+                            </div>
+                            <div class="card glass-card">
+                                <div class="card-badge bg-blue">MONETIZATION STRATEGY</div>
+                                <div id="res-monetization" class="section-content">
+                                    <!-- Filled by JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Risks and Suggestions Side-by-Side -->
+                        <div class="grid-col-1-2-responsive gap-lg">
+                            <div class="card glass-card border-amber">
+                                <div class="card-badge bg-amber">CRITICAL RISKS</div>
+                                <div id="res-risks" class="section-content">
+                                    <!-- Filled by JS -->
+                                </div>
+                            </div>
+                            <div class="card glass-card border-green">
+                                <div class="card-badge bg-green">STRATEGIC PIVOTS</div>
+                                <div id="res-suggestions" class="section-content">
+                                    <!-- Filled by JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Regional Expansion Analysis -->
+                        <div class="card glass-card">
+                            <div class="card-badge bg-indigo">REGIONAL SCALABILITY ANALYSIS</div>
+                            <div class="expansion-grid" id="res-expansion-grid">
+                                <!-- Filled dynamically by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Metrics, Scores, Q&A, Confidence, Fit (Right sidebar on desktop) -->
+                    <div class="flex-column gap-lg">
+                        <!-- Scores Card -->
+                        <div class="card glass-card flex-column align-center text-center py-xl">
+                            <h3>Accelerator Scorecard</h3>
+                            
+                            <div class="scores-wrapper mt-md flex-row justify-around w-100 gap-md">
+                                <div class="score-circle-container">
+                                    <div class="score-radial" id="score-radial-final" data-score="75">
+                                        <svg viewBox="0 0 100 100">
+                                            <circle cx="50" cy="50" r="40" class="bg-ring"></circle>
+                                            <circle cx="50" cy="50" r="40" class="progress-ring stroke-amber" id="ring-final"></circle>
+                                        </svg>
+                                        <div class="score-number-display" id="res-score-final">75</div>
+                                    </div>
+                                    <span class="score-label">Global Rating</span>
+                                </div>
+
+                                <div class="score-circle-container">
+                                    <div class="score-radial" id="score-radial-funding" data-score="60">
+                                        <svg viewBox="0 0 100 100">
+                                            <circle cx="50" cy="50" r="40" class="bg-ring"></circle>
+                                            <circle cx="50" cy="50" r="40" class="progress-ring stroke-green" id="ring-funding"></circle>
+                                        </svg>
+                                        <div class="score-number-display" id="res-score-funding">60</div>
+                                    </div>
+                                    <span class="score-label">Investability</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Upgraded: Confidence Meters (Feature 8) -->
+                        <div class="card glass-card">
+                            <h3>Analysis Confidence</h3>
+                            <p class="text-secondary help-text mt-xs">Gauges based on historical data density and concept clarity.</p>
+                            <div class="dna-indicators-container mt-md" id="res-confidence-container">
+                                <!-- Dynamic confidence bars go here -->
+                            </div>
+                        </div>
+
+                        <!-- Upgraded: Co-Founder Fit Gaps (Feature 5) -->
+                        <div class="card glass-card border-purple">
+                            <div class="card-badge bg-purple">TEAM ALIGNMENT</div>
+                            <h3>Co-Founder Expertise Gaps</h3>
+                            <div id="res-missing-skills" class="section-content mt-md">
+                                <!-- Filled by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Upgraded: Interactive Investor Questions Simulator (Feature 6) -->
+                        <div class="card glass-card border-blue" id="res-qa-card">
+                            <div class="card-badge bg-blue">INVESTOR DEFENSE SIMULATOR</div>
+                            <h3 class="mt-sm">Strategic Inquiry</h3>
+                            <p class="text-secondary help-text">Defend your model against critical investor scrutiny to refine your score.</p>
+                            
+                            <div class="qa-simulator-container mt-md">
+                                <div class="qa-history" id="res-qa-history">
+                                    <!-- Dynamic chat messages go here -->
+                                </div>
+                                <div class="qa-input-wrapper mt-sm" id="res-qa-input-area">
+                                    <textarea id="qa-answer-input" rows="2" class="form-input" placeholder="Enter your strategic defense..."></textarea>
+                                    <button id="qa-submit-btn" class="btn btn-primary btn-block mt-xs flex-center">
+                                        <span>Submit Response</span>
+                                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Upgraded: Ecosystem Community Ratings (Feature 10) -->
+                        <div class="card glass-card">
+                            <div class="card-badge bg-indigo">ECOSYSTEM BENCHMARKS</div>
+                            <h3 class="mt-sm">Community Feedback</h3>
+                            <div class="community-score-wrapper mt-md flex-row justify-around align-center">
+                                <div class="text-center">
+                                    <span class="community-score-large" id="res-community-score">4.2</span>
+                                    <span class="score-label block">Peer Rating</span>
+                                </div>
+                                <div class="text-center">
+                                    <span class="community-score-large" id="res-community-votes">28</span>
+                                    <span class="score-label block">Active Reviews</span>
+                                </div>
+                            </div>
+                            
+                            <div class="community-comments-list mt-md" id="res-community-comments">
+                                <!-- Comments simulated by JS -->
+                            </div>
+                            
+                            <button id="share-session-btn" class="btn btn-secondary btn-block mt-md flex-center">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                                <span>Copy Session Brief</span>
+                            </button>
+                        </div>
+
+                        <!-- Startup DNA -->
+                        <div class="card glass-card">
+                            <h3>Venture DNA Matrix</h3>
+                            <div class="dna-indicators-container mt-md" id="res-dna-container">
+                                <!-- Filled by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Investor Opinion -->
+                        <div class="card glass-card shark-card border-blue">
+                            <div class="card-badge bg-blue">VC PARTNER TAKEAWAY</div>
+                            <div class="shark-opinion-container mt-sm">
+                                <div class="shark-avatar-container">
+                                    <svg class="icon-lg text-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                </div>
+                                <div class="shark-bubble">
+                                    <p class="shark-quote" id="res-investor-opinion">"Synthesizing partner feedback..."</p>
+                                    <span class="shark-name">— Senior Associate, Emerging Markets Fund</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Final Advice Card -->
+                        <div class="card glass-card final-advice-card">
+                            <div class="card-badge bg-purple">CORE ADVICE</div>
+                            <p class="final-advice-text" id="res-final-advice">
+                                "The engine is finalizing strategic recommendations..."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- VIEW 2: THE IDEA BATTLE ARENA (Feature 7) -->
+        <div id="view-battle-arena" class="tab-view-content hidden">
+            <section class="card glass-card text-center py-xl">
+                <div class="section-icon-wrapper">
+                    <svg class="icon-xl text-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 13 6 6L22 5"/><path d="m2 18 6 6 14-14"/></svg>
+                </div>
+                <h2>Pitch Battle Arena</h2>
+                <p class="text-secondary card-desc">Perform a side-by-side comparative analysis of two saved concepts. The engine evaluates relative risk-adjusted returns and market feasibility.</p>
+
+                <!-- Deck Selector Cockpit -->
+                <div class="battle-selector-grid mt-lg">
+                    <div class="battle-selector-card">
+                        <label for="battle-idea-a">Primary Concept (Idea A)</label>
+                        <select id="battle-idea-a" class="form-input mt-sm">
+                            <option value="" disabled selected>Select from Vault...</option>
+                        </select>
+                    </div>
+                    <div class="battle-vs-badge">VS</div>
+                    <div class="battle-selector-card">
+                        <label for="battle-idea-b">Secondary Concept (Idea B)</label>
+                        <select id="battle-idea-b" class="form-input mt-sm">
+                            <option value="" disabled selected>Select from Vault...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="simulate-battle-btn" class="btn btn-primary btn-large mt-lg flex-center" style="margin: 30px auto 0 auto;">
+                    <span>Commence Simulation</span>
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+                </button>
+            </section>
+
+            <!-- BATTLE RUNNING LOADER -->
+            <section id="battle-loading" class="card glass-card flex-column flex-center gap-md text-center mt-lg hidden">
+                <div class="judging-radar-container" style="width: 100px; height: 100px;">
+                    <div class="radar-circle circle-1"></div>
+                    <div class="radar-circle circle-2"></div>
+                    <div class="radar-scanner"></div>
+                    <div class="radar-center-icon">
+                        <svg class="icon text-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+                    </div>
+                </div>
+                <h3>SIMULATING MARKET CLASH</h3>
+                <p class="accent-text" id="battle-loading-sub">Calculating relative yield projections...</p>
+            </section>
+
+            <!-- BATTLE RESULTS SCREEN -->
+            <section id="battle-results" class="mt-lg hidden">
+                <div class="grid-col-1-2-responsive gap-lg">
+                    <!-- Column Left: Comparative parameters -->
+                    <div class="card glass-card flex-column gap-md">
+                        <h3>Comparative Dashboard</h3>
+                        <div class="battle-bars-container mt-md" id="battle-metrics-bars">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Column Right: The Winner Card -->
+                    <div class="card glass-card text-center border-amber bg-purple-radial py-xl relative-card overflow-visible">
+                        <div class="confetti-holder">
+                            <svg class="icon-xl text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                        </div>
+                        <div class="card-badge bg-purple">EVALUATOR DECISION</div>
+                        <h2 class="mt-md" style="font-size: 2.2rem;">Victory Declared</h2>
+                        <h3 class="accent-text mt-sm" id="battle-winner-name">Concept Name</h3>
+                        <p class="text-secondary mt-md" id="battle-winner-roast" style="font-style: italic; padding: 0 16px;">
+                            "The engine has identified a clear strategic advantage based on current market signals."
+                        </p>
+                        
+                        <div class="battle-decision-stats mt-lg" id="battle-winner-breakdown">
+                            <!-- Key factors -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- VIEW 3: THE IDEA VAULT & EVOLUTION TIMELINE (Features 1 & 9) -->
+        <div id="view-idea-vault" class="tab-view-content hidden">
+            <!-- Vault Header -->
+            <section class="card glass-card">
+                <h2>Accelerator Concept Vault</h2>
+                <p class="text-secondary card-desc">All evaluated startup concepts are archived here. Track your strategic growth through our versioned Evolution Timeline.</p>
+                
+                <!-- Category Filter Pills -->
+                <div class="vault-filters-container flex-row wrap gap-sm mt-md" id="vault-category-filters">
+                    <button class="filter-pill active" data-filter="All">All Sectors</button>
+                    <button class="filter-pill" data-filter="Fintech">Fintech</button>
+                    <button class="filter-pill" data-filter="Agritech">Agritech</button>
+                    <button class="filter-pill" data-filter="Healthtech">Healthtech</button>
+                    <button class="filter-pill" data-filter="Edtech">Edtech</button>
+                    <button class="filter-pill" data-filter="Logistics">Logistics</button>
+                    <button class="filter-pill" data-filter="E-Commerce">Retail</button>
+                    <button class="filter-pill" data-filter="Cleantech">Cleantech</button>
+                    <button class="filter-pill" data-filter="Web3">Web3</button>
+                    <button class="filter-pill" data-filter="Other">Other</button>
+                </div>
+            </section>
+
+            <!-- Vault Empty State -->
+            <section id="vault-empty-state" class="card glass-card text-center py-xl mt-lg">
+                <div class="section-icon-wrapper">
+                    <svg class="icon-xl text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+                </div>
+                <h3 class="mt-md">Concept Vault is Empty</h3>
+                <p class="text-secondary card-desc">No concepts have been analyzed. Return to the Pitch Arena to begin your journey.</p>
+                <button id="vault-go-pitch-btn" class="btn btn-primary mt-md">Enter Pitch Arena</button>
+            </section>
+
+            <!-- Vault Items Grid -->
+            <section id="vault-grid" class="vault-grid mt-lg">
+                <!-- Dynamically populated card matrices go here -->
+            </section>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <div class="container footer-container">
+            <p>&copy; 2026 Founder Arena AI. Engineered for the African technology ecosystem.</p>
+            <p class="text-secondary" style="max-width: 800px; margin: 0 auto;">Disclaimer: Evaluations are generated by a specialized AI model and should be used for conceptual validation only. Strategic decisions should be backed by real-world customer interviews and legal counsel.</p>
+        </div>
+    </footer>
+
+    </div> <!-- Close #authenticated-app wrapper -->
+
+    <!-- App Modules -->
+    <script src="ai-engine.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
