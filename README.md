@@ -90,3 +90,25 @@ To understand Founder Arena AI's unique positioning in the tech space, it helps 
     ```
 3.  **API Settings:**
     Open the application in your browser, click on **API Settings**, and insert your Google Gemini API Key to unlock full dynamic evaluations. If left blank, the app runs beautifully in offline-first **Heuristics Demo Mode**.
+
+---
+
+## 🤝 Contributing & Community
+
+We believe the African startup ecosystem is built on community and collaboration. Founder Arena AI is fully open-source, and we welcome contributions of all kinds! Whether you are a developer, designer, copywriter, or startup enthusiast, there are many ways you can help take this platform to another level.
+
+### How to Contribute:
+1. **Explore Issues:** Browse our open [GitHub Issues](https://github.com/NathnelTK/startup-foundation/issues) to find tasks labeled:
+   - 🏷️ `good first issue` — Perfect for your first pull request!
+   - 🏷️ `help wanted` — Key improvements we need help with.
+   - 🏷️ `UI improvements` — Enhancing our glassmorphic user interface.
+   - 🏷️ `bug fixes` — Crushing functional glitches and error handling.
+   - 🏷️ `feature requests` — Introducing brand-new interactive tools.
+2. **Read the Contribution Guide:** See our [CONTRIBUTING.md](CONTRIBUTING.md) for step-by-step setup, coding conventions, and PR guidelines.
+3. **Submit a PR:** Fork the repo, make your changes on a feature branch, and submit a PR for review!
+
+---
+
+## 📄 License
+
+This project is open-source and available under the [MIT License](LICENSE).
